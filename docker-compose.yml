@@ -1,0 +1,19 @@
+version: "3.9"
+
+services:
+  app:
+    build: .
+    volumes:
+      - .:/app
+
+  train:
+    build: .
+    volumes:
+      - .:/app
+    command: python train.py --timesteps 1000 --reward_type shaped --save_path models/test_model.zip
+
+  evaluate:
+    build: .
+    volumes:
+      - .:/app
+    command: python evaluate.py --model_path models/test_model.zip

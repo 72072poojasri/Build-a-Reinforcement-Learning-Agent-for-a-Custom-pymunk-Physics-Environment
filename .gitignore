@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+
+# logs & models (IMPORTANT)
+logs/
+models/
+
+# system files
+.env
+.DS_Store
